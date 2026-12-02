@@ -63,3 +63,5 @@ Note: recurring entries are created when the app is opened (the free Render serv
 - Insights & analytics dashboard support
 
 - Debt and loan tracking module
+
+- Net worth overview and expense splits
