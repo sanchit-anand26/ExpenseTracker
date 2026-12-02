@@ -65,3 +65,5 @@ Note: recurring entries are created when the app is opened (the free Render serv
 - Debt and loan tracking module
 
 - Net worth overview and expense splits
+
+- Receipt handling and AI assistant
