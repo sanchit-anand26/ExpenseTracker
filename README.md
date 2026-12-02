@@ -61,3 +61,5 @@ Optional AI Assistant: add `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`
 Note: recurring entries are created when the app is opened (the free Render server sleeps, so there is no background scheduler).
 
 - Insights & analytics dashboard support
+
+- Debt and loan tracking module
