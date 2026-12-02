@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const ExcelJS = require("exceljs");
 const { getRange } = require("../utils");
 const Wallet = require("../models/walletModel");
+const Receipt = require("../models/receiptModel");
 
 const escapeRegex = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SORTS = { date_desc: { date: -1, createdAt: -1 }, date_asc: { date: 1, createdAt: 1 }, amount_desc: { amount: -1 }, amount_asc: { amount: 1 } };
@@ -64,6 +65,7 @@ module.exports = (Model, label) => ({
       if (!ids.length) return res.status(400).json({ success: false, message: "Select at least one item" });
       if (ids.length > 200) return res.status(400).json({ success: false, message: "You can delete up to 200 items at a time" });
       const r = await Model.deleteMany({ _id: { $in: ids }, userId: req.user._id });
+      await Receipt.deleteMany({ userId: req.user._id, kind: label.toLowerCase(), txId: { $in: ids } });
       res.json({ success: true, message: `${r.deletedCount} ${label.toLowerCase()} entries deleted`, deleted: r.deletedCount });
     } catch (e) { res.status(500).json({ success: false, message: e.message }); }
   },
@@ -111,6 +113,7 @@ module.exports = (Model, label) => ({
     try {
       const doc = await Model.findOneAndDelete({ _id: req.params.id, userId: req.user._id });
       if (!doc) return res.status(404).json({ success: false, message: `${label} not found` });
+      await Receipt.deleteOne({ userId: req.user._id, kind: label.toLowerCase(), txId: req.params.id });
       res.json({ success: true, message: `${label} deleted` });
     } catch (e) { res.status(500).json({ success: false, message: e.message }); }
   },

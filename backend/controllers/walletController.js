@@ -21,6 +21,8 @@ async function computeBalances(userId, wallets) {
   });
 }
 
+exports._computeBalances = computeBalances;
+
 exports.getWallets = async (req, res) => {
   try {
     const wallets = await Wallet.find({ userId: req.user._id }).sort({ createdAt: 1 }).lean();

@@ -1,18 +1,15 @@
 require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
 const connectDB = require("./config/db");
-const routes = require("./routes");
+const { validateEnv } = require("./config/env");
 
-const app = express();
-const origins = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((s) => s.trim());
-app.use(cors({ origin: origins, credentials: true }));
-app.use(express.json());
+const { errors, warnings } = validateEnv();
+warnings.forEach((w) => console.warn("Warning:", w));
+if (errors.length) {
+  console.error("Cannot start, fix these in backend/.env:\n - " + errors.join("\n - "));
+  process.exit(1);
+}
 
-app.get("/", (req, res) => res.send("Expense Tracker API is running"));
-app.use("/api", routes);
-app.use((req, res) => res.status(404).json({ success: false, message: "Route not found" }));
-
+const app = require("./app");
 const PORT = process.env.PORT || 4000;
 connectDB()
   .then(() => app.listen(PORT, () => console.log(`Server running on port ${PORT}`)))

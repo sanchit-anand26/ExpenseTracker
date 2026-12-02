@@ -11,11 +11,13 @@ const goal = require("../controllers/goalController");
 const calendar = require("../controllers/calendarController");
 const smart = require("../controllers/smartController");
 const insights = require("../controllers/insightsController");
-<<<<<<< HEAD
 const debt = require("../controllers/debtController");
 const loan = require("../controllers/loanController");
-=======
->>>>>>> 7525cff1e806f97b1f5e95a17184ac1c7535f04f
+const networth = require("../controllers/netWorthController");
+const split = require("../controllers/splitController");
+const receipt = require("../controllers/receiptController");
+const assistant = require("../controllers/assistantController");
+const importer = require("../controllers/importController");
 const Income = require("../models/incomeModel");
 const Expense = require("../models/expenseModel");
 
@@ -43,7 +45,6 @@ router.delete("/goal/:id/contribution/:cid", auth, goal.removeContribution);
 
 router.post("/smart/parse", auth, smart.parse);
 router.get("/smart/suggest", auth, smart.suggest);
-<<<<<<< HEAD
 router.get("/debt/get", auth, debt.list);
 router.post("/debt/add", auth, debt.create);
 router.put("/debt/update/:id", auth, debt.update);
@@ -58,8 +59,27 @@ router.put("/loan/update/:id", auth, loan.update);
 router.delete("/loan/delete/:id", auth, loan.remove);
 router.post("/loan/:id/paid", auth, loan.setPaid);
 
-=======
->>>>>>> 7525cff1e806f97b1f5e95a17184ac1c7535f04f
+router.get("/networth", auth, networth.get);
+router.post("/networth/item", auth, networth.addItem);
+router.put("/networth/item/:id", auth, networth.updateItem);
+router.delete("/networth/item/:id", auth, networth.removeItem);
+
+router.get("/split/get", auth, split.list);
+router.post("/split/add", auth, split.create);
+router.post("/split/:id/settle", auth, split.settle);
+router.delete("/split/delete/:id", auth, split.remove);
+
+router.get("/receipt/ids", auth, receipt.ids);
+router.get("/receipt/:kind/:id", auth, receipt.get);
+router.post("/receipt/:kind/:id", auth, receipt.save);
+router.delete("/receipt/:kind/:id", auth, receipt.remove);
+
+router.get("/assistant/status", auth, assistant.status);
+router.post("/assistant/ask", auth, assistant.ask);
+
+router.post("/import/preview", auth, importer.preview);
+router.post("/import/commit", auth, importer.commit);
+
 router.get("/insights", auth, insights.get);
 router.get("/calendar/month", auth, calendar.month);
 router.get("/analytics/comparison", auth, analytics.comparison);
