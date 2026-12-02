@@ -59,3 +59,5 @@ npm run dev                 # http://localhost:5173
 Optional AI Assistant: add `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`) to the backend env. Without it the rest of the app works normally.
 
 Note: recurring entries are created when the app is opened (the free Render server sleeps, so there is no background scheduler).
+
+- Insights & analytics dashboard support
