@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Pencil, Search, Trash2, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Paperclip, Pencil, Search, Trash2, X } from "lucide-react";
 import api, { errMsg, money } from "../api.js";
+import ReceiptModal from "./ReceiptModal.jsx";
 
 const SORTS = [["date_desc", "Newest first"], ["date_asc", "Oldest first"], ["amount_desc", "Amount: high to low"], ["amount_asc", "Amount: low to high"]];
 const EMPTY = { q: "", category: "", walletId: "", minAmount: "", maxAmount: "", from: "", to: "", sort: "date_desc" };
@@ -15,6 +16,10 @@ export default function TransactionList({ kind, title, categories, wallets, wnam
   const [bulk, setBulk] = useState({ category: "", walletId: "" });
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [receiptIds, setReceiptIds] = useState(() => new Set());   // transactions that have a receipt photo
+  const [receiptFor, setReceiptFor] = useState(null);
+  const loadReceiptIds = () => api.get("/receipt/ids", { params: { kind } }).then((r) => setReceiptIds(new Set(r.data.data))).catch(() => {});
+  useEffect(() => { loadReceiptIds(); }, [kind, refreshKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = (id) => setSelected((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const clearSel = () => { setSelected(new Set()); setBulk({ category: "", walletId: "" }); };
@@ -138,6 +143,7 @@ export default function TransactionList({ kind, title, categories, wallets, wnam
                   </div>
                   <div className="flex items-center gap-3">
                     <p className={`font-semibold ${txt}`}>{isIncome ? "+" : "-"}{money(t.amount)}</p>
+                    <button onClick={() => setReceiptFor(t)} className={receiptIds.has(t._id) ? "text-emerald-600" : "text-slate-300 hover:text-emerald-600"} title={receiptIds.has(t._id) ? "View receipt" : "Add receipt"}><Paperclip size={16} /></button>
                     <button onClick={() => onEdit(t)} className="text-slate-400 hover:text-blue-600" title="Edit"><Pencil size={16} /></button>
                     <button onClick={() => onDelete(t._id)} className="text-slate-400 hover:text-red-600" title="Delete"><Trash2 size={16} /></button>
                   </div>
@@ -158,6 +164,8 @@ export default function TransactionList({ kind, title, categories, wallets, wnam
           </div>
         </>
       )}
+
+      {receiptFor && <ReceiptModal kind={kind} tx={receiptFor} hasReceipt={receiptIds.has(receiptFor._id)} onClose={() => setReceiptFor(null)} onChanged={loadReceiptIds} />}
     </div>
   );
 }
