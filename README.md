@@ -1,6 +1,7 @@
 # Expense Tracker (MERN)
 
-<<<<<<< HEAD
+![CI](https://github.com/Rahul315777/ExpenseTracker/actions/workflows/ci.yml/badge.svg)
+
 A full-stack personal finance manager: track income and expenses, set budgets, manage wallets, plan savings goals and get insights from your own data.
 
 **Stack:** React 19 + Vite + Tailwind v4 + Recharts (frontend) · Node.js + Express + MongoDB/Mongoose (backend) · JWT auth
@@ -16,9 +17,22 @@ A full-stack personal finance manager: track income and expenses, set budgets, m
 - **Financial Calendar:** daily income/spend and upcoming dues
 - **Quick Add:** type "Aaj 250 ka lunch kiya" and it becomes an expense (rule-based parser, English + Hinglish)
 - **Smart Categories:** category suggestions that learn from your own history
+- **AI Assistant (optional):** ask questions about your finances in English/Hinglish, powered by the Claude API (needs `ANTHROPIC_API_KEY` on the backend)
+- **CSV Import:** bring in bank statements with column detection, date-format detection, duplicate skipping and a preview before saving
+- **Receipts:** attach a bill photo to any transaction (shrunk in the browser, stored privately)
+- **Split Expense:** divide a bill between friends (equal or custom), track who has paid back
+- **Net Worth:** assets minus liabilities (wallets, debts, loans plus FDs, gold, etc.) with a monthly trend
 - **Loans & EMI:** EMI calculator (reducing balance), full payment schedule, outstanding balance, EMI reminders
 - **Debt Manager:** money lent/borrowed, repayments, due dates and per-person balances
 - **Smart Insights:** monthly report, unusual-expense detection and saving tips (rule-based, computed from your data)
+
+## Quality and security
+- **Tests:** unit tests for the money logic (EMI and amortization, split balances, debts, goals, recurring dates, insights, text parser, receipt validation) using Node's built-in test runner: `cd backend && npm test`
+- **CI:** GitHub Actions runs the tests and a production frontend build on every push
+- **Security:** `helmet` headers, rate limiting (failed logins, sign-ups, general API), NoSQL-injection sanitizing, JWT auth with every query scoped to the logged-in user, bcrypt password hashing, strict receipt upload checks (real image bytes only, no SVG)
+- **Startup checks:** the server refuses to start with a missing or placeholder `MONGO_URI` / `JWT_SECRET`
+- **Health check:** `GET /health` reports whether the database is connected
+- **Docker:** `docker compose up --build` starts the API with a local MongoDB (see `docker-compose.yml`)
 
 ## Run locally
 ### Backend
@@ -34,47 +48,14 @@ npm run dev                 # http://localhost:4000
 cd frontend
 npm install
 copy .env.example .env      # Mac/Linux: cp .env.example .env
-=======
-Full-stack expense tracker: signup/login (JWT), income & expense CRUD, dashboard charts, category breakdown, date-range filters, Excel export, profile settings.
-
-**Stack:** React 19 + Vite + Tailwind v4 + Recharts (frontend) · Node + Express + MongoDB/Mongoose (backend)
-
-## Run locally
-
-### 1. Backend
-```bash
-cd backend
-npm install
-copy .env.example .env      # Windows (Mac/Linux: cp .env.example .env)
-# open .env and fill MONGO_URI + JWT_SECRET
-npm run dev                 # runs on http://localhost:4000
-```
-Get a free `MONGO_URI` from MongoDB Atlas (Database > Connect > Drivers). Allow your IP under Network Access.
-
-### 2. Frontend (new terminal)
-```bash
-cd frontend
-npm install
-copy .env.example .env      # Windows (Mac/Linux: cp .env.example .env)
->>>>>>> 7525cff1e806f97b1f5e95a17184ac1c7535f04f
 npm run dev                 # http://localhost:5173
 ```
 
 ## Deploy
-<<<<<<< HEAD
 1. **Database:** MongoDB Atlas (free). Allow access from anywhere (0.0.0.0/0) for hosting.
 2. **Backend (Render):** Root Directory `backend`, Build `npm install`, Start `npm start`. Env vars: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your frontend URL).
 3. **Frontend (Vercel/Netlify):** Root Directory `frontend`, Build `npm run build`, Output `dist`. Env var: `VITE_API_URL=https://<your-render-app>.onrender.com/api`.
 
-Note: recurring entries are created when the app is opened (the free Render server sleeps, so there is no background scheduler).
-=======
-1. **Database:** MongoDB Atlas (free). Network Access > allow 0.0.0.0/0 for hosting.
-2. **Backend on Render:** New Web Service > connect this repo > Root Directory `backend` > Build `npm install` > Start `npm start`. Env vars: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your frontend URL, set after step 3).
-3. **Frontend on Vercel/Netlify:** Root Directory `frontend` > Build `npm run build` > Output `dist`. Env var: `VITE_API_URL=https://<your-render-app>.onrender.com/api`.
-4. Update `CLIENT_URL` on Render to the final frontend URL and redeploy.
+Optional AI Assistant: add `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`) to the backend env. Without it the rest of the app works normally.
 
-## API
-`POST /api/user/signup` · `POST /api/user/login` · `GET /api/user/me` · `PUT /api/user/update` · `PUT /api/user/password`
-`GET /api/dashboard?range=weekly|monthly|yearly|all`
-`/api/income` and `/api/expense`: `GET /get` · `GET /overview?range=` · `GET /downloadexcel` · `POST /add` · `PUT /update/:id` · `DELETE /delete/:id`
->>>>>>> 7525cff1e806f97b1f5e95a17184ac1c7535f04f
+Note: recurring entries are created when the app is opened (the free Render server sleeps, so there is no background scheduler).
