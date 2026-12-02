@@ -67,3 +67,5 @@ Note: recurring entries are created when the app is opened (the free Render serv
 - Net worth overview and expense splits
 
 - Receipt handling and AI assistant
+
+- CSV import parser, security hardening, and unit tests
